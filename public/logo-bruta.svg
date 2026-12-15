@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 128" width="1020" height="384">
+  <title>Bruta Suspensões</title>
+  <style>@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Kaushan+Script&amp;display=block');</style>
+  <defs>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.38" stop-color="#eeeef2"/><stop offset="0.5" stop-color="#8e8e99"/><stop offset="0.6" stop-color="#d9d9e0"/><stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="r" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff5bd6"/><stop offset="0.55" stop-color="#c255ff"/><stop offset="1" stop-color="#8a3dff"/>
+    </linearGradient>
+    <linearGradient id="rv" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd6f6"/><stop offset="0.45" stop-color="#ff6ddc"/><stop offset="1" stop-color="#9b45ff"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(20 0) skewX(-12)" font-family="'Archivo Black', 'Arial Black', sans-serif" font-size="74" letter-spacing="-1">
+    <text x="16" y="72" fill="#000" opacity="0.55" transform="translate(3 4)">BRUTA</text>
+    <text x="16" y="72" fill="none" stroke="#0b0a0f" stroke-width="9" stroke-linejoin="round">BRUTA</text>
+    <text x="16" y="72" fill="url(#c)" stroke="#2b2a33" stroke-width="1.2">BRUTA</text>
+  </g>
+  <g transform="rotate(-3 180 104)" font-family="'Kaushan Script', 'Brush Script MT', cursive" font-size="44">
+    <text x="62" y="110" fill="none" stroke="#0b0a0f" stroke-width="6" stroke-linejoin="round">Suspensões</text>
+    <text x="62" y="110" fill="url(#rv)" stroke="#fff" stroke-width="0.8" stroke-opacity="0.55">Suspensões</text>
+  </g>
+  <path d="M66 123 C140 117 230 112 318 106 L316 110 C230 117 140 122 68 127 Z" fill="url(#r)"/>
+</svg>
