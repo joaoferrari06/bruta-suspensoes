@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Archivo_Black, Big_Shoulders_Display, Kaushan_Script } from "next/font/google";
+import { Archivo, Archivo_Black, Big_Shoulders, Kaushan_Script } from "next/font/google";
 import { site, enderecoCompleto } from "@/config/site";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -8,7 +8,7 @@ import "./globals.css";
 const archivo = Archivo({ subsets: ["latin"], variable: "--font-body" });
 const logoA = Archivo_Black({ subsets: ["latin"], variable: "--font-logo-a", weight: "400" });
 const logoB = Kaushan_Script({ subsets: ["latin"], variable: "--font-logo-b", weight: "400" });
-const bigShoulders = Big_Shoulders_Display({ subsets: ["latin"], variable: "--font-display", weight: ["700", "800", "900"] });
+const bigShoulders = Big_Shoulders({ subsets: ["latin"], variable: "--font-display", weight: ["700", "800", "900"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
