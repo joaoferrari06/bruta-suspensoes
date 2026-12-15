@@ -39,7 +39,7 @@ const nextConfig: NextConfig = {
       },
       {
         // fotos e arquivos estáticos podem ficar em cache por bastante tempo
-        source: "/galeria/:path*",
+        source: "/:pasta(galeria|projetos)/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
       },
     ];

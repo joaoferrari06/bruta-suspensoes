@@ -130,9 +130,6 @@ export const site = {
   abertura: {
     texto:
       "A Bruta rebaixa, regula e mantém: suspensão fixa, a ar e rosca, mais motor, câmbio, embreagem, freio, troca de óleo e solda especial. Seu carro em boas mãos.",
-    foto: "/galeria/logan-rebaixado.jpg",
-    legenda: "Logan Blackout, rebaixado na Bruta",
-    credito: "@logan_blackout",
   },
 
   destaques: [
@@ -242,62 +239,63 @@ export const site = {
    * Projetos (seção em formato de story). Fotos tiradas dos destaques
    * "Projetos" e dos posts do Instagram da oficina. A primeira foto é a capa.
    */
+  /** Fotos do perfil da oficina no Google Maps (placas borradas). */
   projetos: [
     {
-      nome: "Sedã prata no chão",
+      nome: "Sandero prata no chão",
       tag: "Rebaixado",
-      descricao: "Sedã prata baixinho, rodas grandes e para-lama no pneu. Saiu da Bruta pronto pro rolê.",
-      fotos: ["/galeria/sedan-prata-rebaixado.jpg"],
-      credito: "Com @carteldosbaixo",
-    },
-    {
-      nome: "Logan Blackout",
-      tag: "Rebaixado",
-      descricao: "Logan todo preto, rebaixado e com rodas escurecidas.",
-      fotos: ["/galeria/logan-rebaixado.jpg"],
-      credito: "@logan_blackout",
-    },
-    {
-      nome: "Clio preto",
-      tag: "Rebaixado",
-      descricao: "Saindo mais um projeto top: Clio preto na altura certa.",
-      fotos: ["/galeria/clio-rebaixado.jpg"],
-      credito: "Foto: @wmfotoso",
-    },
-    {
-      nome: "Saveiro rebaixada",
-      tag: "Rebaixado",
-      descricao: "Saveiro branca baixa, com santo antônio e rodas aro grande.",
-      fotos: ["/galeria/saveiro-rebaixada.jpg"],
+      descricao: "Da suspensão desmontada à entrega: Sandero prata baixo, com rodas de aro maior e para-lama em cima do pneu.",
+      fotos: ["/projetos/sandero-traseira.jpg", "/projetos/sandero-na-oficina.jpg", "/projetos/sandero-roda.jpg", "/projetos/sandero-lateral.jpg"],
       credito: "",
     },
     {
-      nome: "Picape 4x4",
-      tag: "Suspensão 4x4",
-      descricao: "Agilidade e qualidade que você confia: suspensão de picape revisada por baixo e pronta pra rodar.",
-      fotos: ["/galeria/ranger-suspensao.jpg", "/galeria/ranger-pronta.jpg"],
+      nome: "Logan preto",
+      tag: "Rebaixado",
+      descricao: "Logan preto com suspensão trocada na Bruta, motor revisado no mesmo serviço e rodas Renault de aro maior.",
+      fotos: ["/projetos/logan-frente.jpg", "/projetos/logan-na-oficina.jpg", "/projetos/logan-motor.jpg", "/projetos/logan-roda.jpg"],
       credito: "",
     },
     {
-      nome: "Carroceria em restauração",
-      tag: "Restauração",
-      descricao: "Carroceria raspada e protegida, preparada para o trabalho pesado.",
-      fotos: ["/galeria/carroceria-restauracao.jpg", "/galeria/cofre-preparacao.jpg"],
+      nome: "Celta na porta da Bruta",
+      tag: "Rebaixado",
+      descricao: "Celta prata rebaixado, rodas escurecidas e adesivo da casa no vidro, parado na frente da oficina.",
+      fotos: ["/projetos/celta-na-porta.jpg"],
       credito: "",
     },
     {
-      nome: "Kombi",
-      tag: "Clássico",
-      descricao: "Kombi clássica passando pela oficina.",
-      fotos: ["/galeria/kombi-oficina.jpg"],
+      nome: "Saveiro branca",
+      tag: "Rebaixado",
+      descricao: "Saveiro branca na altura certa para o dia a dia, com rodas grandes preenchendo a caixa de roda.",
+      fotos: ["/projetos/saveiro-branca.jpg"],
       credito: "",
     },
     {
-      nome: "Mini Kombi",
-      tag: "Projeto especial",
-      descricao: "Projeto diferente na oficina: a Mini Kombi Floripa.",
-      fotos: ["/galeria/mini-kombi.jpg"],
-      credito: "Com @oopiazada",
+      nome: "Cruze prata",
+      tag: "Suspensão",
+      descricao: "Cruze prata saindo da oficina com a suspensão acertada e o carro mais baixo.",
+      fotos: ["/projetos/cruze-prata.jpg"],
+      credito: "",
+    },
+    {
+      nome: "Suspensão por dentro",
+      tag: "Suspensão",
+      descricao: "O que ninguém vê: bolsa de ar, bandejas, cubos e freios desmontados e revisados peça por peça.",
+      fotos: ["/projetos/suspensao-por-baixo.jpg", "/projetos/suspensao-dianteira.jpg", "/projetos/amortecedores.jpg"],
+      credito: "",
+    },
+    {
+      nome: "Proteção por baixo",
+      tag: "Solda",
+      descricao: "Chapas de proteção feitas e fixadas na oficina: cárter e assoalho protegidos mesmo com o carro bem baixo.",
+      fotos: ["/projetos/protecao-carter.jpg", "/projetos/protecao-assoalho.jpg", "/projetos/suporte-soldado.jpg"],
+      credito: "",
+    },
+    {
+      nome: "Saindo da Bruta",
+      tag: "Entregues",
+      descricao: "Mais carros que passaram pela oficina e foram embora prontos.",
+      fotos: ["/projetos/nivus-entrega.jpg", "/projetos/crossfox-entrega.jpg", "/projetos/sedan-vermelho-entrega.jpg"],
+      credito: "",
     },
   ] as Projeto[],
 
