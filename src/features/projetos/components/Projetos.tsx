@@ -108,7 +108,6 @@ export default function Projetos() {
           {lista.map((p, i) => (
             <button key={p.nome} className="projeto" onClick={() => abrir(i)} aria-label={`Ver projeto ${p.nome}`}>
               <span className="projeto__foto" style={{ display: "block" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.fotos[0]} alt="" loading="lazy" />
                 {p.fotos.length > 1 && <span className="projeto__qtd">{p.fotos.length} fotos</span>}
               </span>
@@ -154,7 +153,6 @@ export default function Projetos() {
                 ×
               </button>
             </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img key={proj.fotos[foto]} src={proj.fotos[foto]} alt={`${proj.nome} — foto ${foto + 1}`} className="story__foto" />
             <button className="story__zona story__zona--esq" onClick={voltar} aria-label="Foto anterior" />
             <button className="story__zona story__zona--dir" onClick={avancar} aria-label="Próxima foto" />

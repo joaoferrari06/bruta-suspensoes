@@ -28,7 +28,6 @@ export default function PaginaSobre() {
             </div>
           </div>
           <figure className="sobre__foto">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={site.fachada.src} alt={site.fachada.legenda} loading="lazy" />
             <figcaption>{site.fachada.legenda}</figcaption>
           </figure>

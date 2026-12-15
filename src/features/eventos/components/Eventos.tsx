@@ -99,7 +99,6 @@ export default function Eventos({ semCabecalho = false }: { semCabecalho?: boole
               </div>
               {e.foto && (
                 <div className="evento__capa">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={e.foto} alt={`Cartaz: ${e.nome}`} loading="lazy" />
                 </div>
               )}

@@ -70,7 +70,7 @@ export function desenhar(c: Carro, centro = 400): Desenho {
   const T = S - H;
   const balanco = L - WB;
   const parteFrente =
-    c.balancoDianteiro != null
+    c.balancoDianteiro !== undefined
       ? c.balancoDianteiro / MM
       : balanco * (c.tipo === "hatch" ? 0.57 : c.tipo === "seda" ? 0.45 : c.porte === "media" ? 0.42 : 0.5);
   const R0 = centro - L / 2;

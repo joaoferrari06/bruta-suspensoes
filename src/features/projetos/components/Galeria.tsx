@@ -9,7 +9,6 @@ function Midia({ t, grande = false }: { t: Trabalho; grande?: boolean }) {
   if (!t.src) return <div className="trab__vazio" aria-hidden="true" />;
   if (ehVideo(t.src))
     return <video src={t.src} muted loop playsInline autoPlay={!grande} controls={grande} className="trab__midia" />;
-  // eslint-disable-next-line @next/next/no-img-element
   return <img src={t.src} alt={t.titulo} loading="lazy" className="trab__midia" />;
 }
 
@@ -76,7 +75,6 @@ export default function Galeria() {
         </div>
 
         <figure className="fachada">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={site.fachada.src} alt={site.fachada.legenda} loading="lazy" />
           <figcaption>
             <b>{site.fachada.legenda}</b>
