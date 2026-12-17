@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const PAGINAS = [
   { caminho: "/", h1: /Suspensão fixa, a ar e rosca/ },
   { caminho: "/servicos", h1: /Serviços/ },
-  { caminho: "/simulador", h1: /Simulador/ },
+  { caminho: "/produtos", h1: /Produtos/ },
   { caminho: "/projetos", h1: /Projetos/ },
   { caminho: "/eventos", h1: /Eventos/ },
   { caminho: "/sobre", h1: /Sobre a Bruta/ },

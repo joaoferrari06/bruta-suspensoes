@@ -4,11 +4,7 @@ import { useState } from "react";
 import { site } from "@/config/site";
 import { useParametroUrl } from "@/hooks/useNavegador";
 
-const sem = (t: string) =>
-  t
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "");
+const sem = (t: string) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 type Props = { marcados: string[]; alternar: (t: string) => void };
 
@@ -55,9 +51,7 @@ export default function Servicos({ marcados, alternar }: Props) {
                 onClick={() => setCat(c.id)}
               >
                 {c.nome}
-                <span>
-                  {c.id === "todas" ? todos : site.categorias.find((x) => x.id === c.id)!.itens.length}
-                </span>
+                <span>{c.id === "todas" ? todos : site.categorias.find((x) => x.id === c.id)!.itens.length}</span>
               </button>
             ))}
           </div>
@@ -77,7 +71,9 @@ export default function Servicos({ marcados, alternar }: Props) {
         {total === 0 ? (
           <div className="vazio">
             <b>Não achamos “{q}” na lista.</b>
-            <p className="muted">A Bruta faz mais coisa do que cabe aqui. Descreva o serviço na ordem de serviço abaixo.</p>
+            <p className="muted">
+              A Bruta faz mais coisa do que cabe aqui. Descreva o serviço na ordem de serviço abaixo.
+            </p>
             <button
               className="btn btn--line btn--sm"
               onClick={() => {

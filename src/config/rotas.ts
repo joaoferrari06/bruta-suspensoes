@@ -12,14 +12,16 @@ export const ROTAS = [
     menu: true,
     label: "Serviços",
     titulo: "Serviços",
-    descricao: "Suspensão fixa, a ar e rosca, motor, câmbio, embreagem, freio, troca de óleo e solda em alumínio, inox e ferro fundido.",
+    descricao:
+      "Suspensão fixa, a ar e rosca, motor, câmbio, embreagem, freio, troca de óleo e solda em alumínio, inox e ferro fundido.",
   },
   {
-    href: "/simulador",
+    href: "/produtos",
     menu: true,
-    label: "Simulador",
-    titulo: "Simulador de rebaixamento",
-    descricao: "Escolha o carro, a suspensão e o pneu e veja até onde ele desce. Mande o acerto pronto pelo WhatsApp.",
+    label: "Produtos",
+    titulo: "Produtos",
+    descricao:
+      "Kits de suspensão fixa, rosca e a ar, amortecedores, molas, peças e proteções feitas na Bruta, com instalação em Palhoça.",
   },
   {
     href: "/projetos",
@@ -40,7 +42,8 @@ export const ROTAS = [
     menu: true,
     label: "Sobre",
     titulo: "Sobre a Bruta",
-    descricao: "Conheça a Bruta Suspensões, a Fábrica de Sonhos de Palhoça: história, garantia e marcas que trabalhamos.",
+    descricao:
+      "Conheça a Bruta Suspensões, a Fábrica de Sonhos de Palhoça: história, garantia e marcas que trabalhamos.",
   },
   {
     href: "/contato",
@@ -54,7 +57,8 @@ export const ROTAS = [
     menu: false,
     label: "Privacidade",
     titulo: "Política de privacidade",
-    descricao: "Como a Bruta Suspensões trata os dados de quem usa o site, conforme a Lei Geral de Proteção de Dados (LGPD).",
+    descricao:
+      "Como a Bruta Suspensões trata os dados de quem usa o site, conforme a Lei Geral de Proteção de Dados (LGPD).",
   },
 ] as const;
 

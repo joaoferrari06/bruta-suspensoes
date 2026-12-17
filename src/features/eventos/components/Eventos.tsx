@@ -47,16 +47,23 @@ export default function Eventos({ semCabecalho = false }: { semCabecalho?: boole
     <section id="eventos" className={`sec ${semCabecalho ? "sec--colado" : "sec--alt"}`}>
       <div className="wrap">
         {!semCabecalho && (
-        <header className="sec__head">
-          <h2>Encontros e eventos</h2>
-          <p className="muted">A Bruta também junta a cena: encontros de rebaixados, churrasco na oficina e ação para quem precisa.</p>
-        </header>
+          <header className="sec__head">
+            <h2>Encontros e eventos</h2>
+            <p className="muted">
+              A Bruta também junta a cena: encontros de rebaixados, churrasco na oficina e ação para quem precisa.
+            </p>
+          </header>
         )}
 
         {proximos.length === 0 && (
           <div className="agenda__aviso">
             <b>Próximo encontro em preparação.</b>
-            <a className="seta" href={`https://instagram.com/${site.contato.instagram[0]}`} target="_blank" rel="noopener noreferrer">
+            <a
+              className="seta"
+              href={`https://instagram.com/${site.contato.instagram[0]}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               A data sai primeiro no Instagram →
             </a>
           </div>
@@ -72,7 +79,9 @@ export default function Eventos({ semCabecalho = false }: { semCabecalho?: boole
                 <span>{d.pequeno}</span>
               </div>
               <div className="evento__corpo">
-                <span className={`evento__status ${vem ? "evento__status--futuro" : ""}`}>{vem ? "Vem aí" : "Realizado"}</span>
+                <span className={`evento__status ${vem ? "evento__status--futuro" : ""}`}>
+                  {vem ? "Vem aí" : "Realizado"}
+                </span>
                 <h3>{e.nome}</h3>
                 <p>{e.descricao}</p>
                 <p className="evento__meta">

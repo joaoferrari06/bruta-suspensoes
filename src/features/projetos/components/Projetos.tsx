@@ -153,7 +153,12 @@ export default function Projetos() {
                 ×
               </button>
             </div>
-            <img key={proj.fotos[foto]} src={proj.fotos[foto]} alt={`${proj.nome} — foto ${foto + 1}`} className="story__foto" />
+            <img
+              key={proj.fotos[foto]}
+              src={proj.fotos[foto]}
+              alt={`${proj.nome} — foto ${foto + 1}`}
+              className="story__foto"
+            />
             <button className="story__zona story__zona--esq" onClick={voltar} aria-label="Foto anterior" />
             <button className="story__zona story__zona--dir" onClick={avancar} aria-label="Próxima foto" />
             <div className="story__base">
@@ -161,7 +166,9 @@ export default function Projetos() {
               {proj.credito && <small>{proj.credito}</small>}
               <a
                 className="btn btn--primary btn--sm"
-                href={whatsappLink(`Olá, Bruta! Vi o projeto "${proj.nome}" no site e quero algo parecido no meu carro.`)}
+                href={whatsappLink(
+                  `Olá, Bruta! Vi o projeto "${proj.nome}" no site e quero algo parecido no meu carro.`,
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
               >

@@ -6,25 +6,42 @@ import { site } from "@/config/site";
 
 type Item = { titulo: string; tipo: string; detalhe: string; href: string };
 
-const sem = (t: string) =>
-  t
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "");
+const sem = (t: string) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 function indice(): Item[] {
   const itens: Item[] = [];
   for (const c of site.categorias)
     for (const s of c.itens)
-      itens.push({ titulo: s.titulo, tipo: "Serviço", detalhe: s.descricao, href: `/servicos?busca=${encodeURIComponent(s.titulo)}` });
+      itens.push({
+        titulo: s.titulo,
+        tipo: "Serviço",
+        detalhe: s.descricao,
+        href: `/servicos?busca=${encodeURIComponent(s.titulo)}`,
+      });
+  for (const p of site.produtos)
+    itens.push({
+      titulo: p.nome,
+      tipo: "Produto",
+      detalhe: p.descricao,
+      href: `/produtos?busca=${encodeURIComponent(p.nome)}`,
+    });
   for (const p of site.projetos)
     itens.push({ titulo: p.nome, tipo: "Projeto", detalhe: `${p.tag} · ${p.descricao}`, href: "/projetos" });
   for (const t of site.trabalhos)
     itens.push({ titulo: t.titulo, tipo: "Oficina", detalhe: t.descricao ?? t.categoria, href: "/projetos#oficina" });
   for (const e of site.eventos) itens.push({ titulo: e.nome, tipo: "Evento", detalhe: e.descricao, href: "/eventos" });
-  itens.push({ titulo: "Simulador de rebaixamento", tipo: "Página", detalhe: "Fixa, rosca, ar, pneu e caixa de roda", href: "/simulador" });
-  itens.push({ titulo: "Endereço e horário", tipo: "Página", detalhe: "Como chegar na Bruta, em Palhoça", href: "/contato" });
-  itens.push({ titulo: "Ordem de serviço", tipo: "Página", detalhe: "Monte o pedido de orçamento", href: "/servicos#orcamento" });
+  itens.push({
+    titulo: "Endereço e horário",
+    tipo: "Página",
+    detalhe: "Como chegar na Bruta, em Palhoça",
+    href: "/contato",
+  });
+  itens.push({
+    titulo: "Ordem de serviço",
+    tipo: "Página",
+    detalhe: "Monte o pedido de orçamento",
+    href: "/servicos#orcamento",
+  });
   return itens;
 }
 

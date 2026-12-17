@@ -18,7 +18,7 @@ const config = defineConfig([
   ]),
   {
     rules: {
-      // textos em português têm aspas e apóstrofos de sobra
+      // textos em portuguÃªs tÃªm aspas e apÃ³strofos de sobra
       "react/no-unescaped-entities": "off",
       "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
       "@typescript-eslint/consistent-type-imports": ["error", { fixStyle: "inline-type-imports" }],
@@ -27,8 +27,13 @@ const config = defineConfig([
     },
   },
   {
-    // fotos vindas do Instagram/galeria são exibidas com <img> e tamanho fixo no CSS
-    files: ["src/features/projetos/**", "src/features/eventos/**", "src/features/institucional/**"],
+    // fotos vindas do Instagram/galeria sÃ£o exibidas com <img> e tamanho fixo no CSS
+    files: [
+      "src/features/projetos/**",
+      "src/features/eventos/**",
+      "src/features/institucional/**",
+      "src/features/produtos/**",
+    ],
     rules: { "@next/next/no-img-element": "off" },
   },
 ]);

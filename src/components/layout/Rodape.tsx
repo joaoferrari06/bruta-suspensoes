@@ -9,7 +9,7 @@ export default function Rodape() {
       <div className="wrap">
         <div className="rodape__grade">
           <div className="rodape__marca">
-            <Logo />
+            <Logo largura={360} />
           </div>
           <nav className="rodape__col" aria-label="Páginas do site">
             <b>Páginas</b>

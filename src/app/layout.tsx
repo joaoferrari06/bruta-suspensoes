@@ -1,13 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Archivo_Black, Big_Shoulders, Kaushan_Script } from "next/font/google";
+import { Archivo, Big_Shoulders } from "next/font/google";
 import { site, enderecoCompleto } from "@/config/site";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 const archivo = Archivo({ subsets: ["latin"], variable: "--font-body" });
-const logoA = Archivo_Black({ subsets: ["latin"], variable: "--font-logo-a", weight: "400" });
-const logoB = Kaushan_Script({ subsets: ["latin"], variable: "--font-logo-b", weight: "400" });
 const bigShoulders = Big_Shoulders({ subsets: ["latin"], variable: "--font-display", weight: ["700", "800", "900"] });
 
 export const metadata: Metadata = {
@@ -55,6 +53,8 @@ const jsonLd = {
   name: site.nome,
   description: site.descricao,
   url: site.url,
+  logo: `${site.url}/marca/bruta-logo.png`,
+  image: `${site.url}/galeria/abertura-bruta.jpg`,
   ...(site.contato.whatsapp ? { telephone: `+${site.contato.whatsapp}` } : {}),
   ...(site.contato.email ? { email: site.contato.email } : {}),
   address: {
@@ -70,11 +70,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="pt-BR"
-      data-scroll-behavior="smooth"
-      className={`${archivo.variable} ${bigShoulders.variable} ${logoA.variable} ${logoB.variable}`}
-    >
+    <html lang="pt-BR" data-scroll-behavior="smooth" className={`${archivo.variable} ${bigShoulders.variable}`}>
       <body>
         {children}
         <Analytics />

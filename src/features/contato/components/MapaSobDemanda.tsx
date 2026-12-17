@@ -25,7 +25,9 @@ export default function MapaSobDemanda({ endereco, titulo, link }: { endereco: s
           Abrir no Google Maps →
         </a>
       </span>
-      <small className="mapa__aviso">Ao mostrar o mapa, o Google recebe seu acesso. Veja a política de privacidade.</small>
+      <small className="mapa__aviso">
+        Ao mostrar o mapa, o Google recebe seu acesso. Veja a política de privacidade.
+      </small>
     </div>
   );
 }

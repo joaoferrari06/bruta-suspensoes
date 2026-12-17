@@ -14,16 +14,16 @@ npm run dev        # http://localhost:3000
 
 ## Scripts
 
-| Comando              | O que faz                                                  |
-| -------------------- | ---------------------------------------------------------- |
-| `npm run dev`        | Servidor de desenvolvimento                                 |
-| `npm run build`      | Build de produção                                           |
-| `npm run lint`       | ESLint (regras do Next + TypeScript), zero avisos permitidos |
-| `npm run typecheck`  | Checagem de tipos                                           |
-| `npm test`           | Testes unitários (Vitest)                                   |
-| `npm run test:e2e`   | Testes no navegador (Playwright, desktop e celular)         |
-| `npm run format`     | Formata o código (Prettier)                                 |
-| `npm run verificar`  | Tudo acima antes de abrir um PR                             |
+| Comando             | O que faz                                                    |
+| ------------------- | ------------------------------------------------------------ |
+| `npm run dev`       | Servidor de desenvolvimento                                  |
+| `npm run build`     | Build de produção                                            |
+| `npm run lint`      | ESLint (regras do Next + TypeScript), zero avisos permitidos |
+| `npm run typecheck` | Checagem de tipos                                            |
+| `npm test`          | Testes unitários (Vitest)                                    |
+| `npm run test:e2e`  | Testes no navegador (Playwright, desktop e celular)          |
+| `npm run format`    | Formata o código (Prettier)                                  |
+| `npm run verificar` | Tudo acima antes de abrir um PR                              |
 
 ## Estrutura
 
@@ -34,8 +34,7 @@ src/
     layout.tsx              html, fontes, dados estruturados, métricas
     sitemap.ts, robots.ts, not-found.tsx
   features/                 cada funcionalidade isolada
-    simulador/              components/ · data/ (carros, opções) · lib/ (geometria, carroceria) · testes
-    servicos/  agendamento/  projetos/  eventos/  contato/  busca/  inicio/  institucional/
+    servicos/  produtos/  agendamento/  projetos/  eventos/  contato/  busca/  inicio/  institucional/
   components/
     layout/                 cabeçalho, rodapé, topo de página, botão do WhatsApp
     ui/                     peças visuais reutilizáveis (logo, texto, aberto agora)
@@ -48,17 +47,11 @@ docs/                       arquitetura e decisões técnicas
 
 Regras:
 
-- Uma funcionalidade só importa de outra pelo `index.ts` dela (ex.: `@/features/simulador`).
+- Uma funcionalidade só importa de outra pelo `index.ts` dela (ex.: `@/features/servicos`).
 - Cálculo fica em `lib/` sem React, com teste ao lado (`*.test.ts`).
 - Textos e dados da empresa ficam em `src/config/site.ts`. Trechos `[[entre colchetes]]` aparecem no site marcados como "a confirmar".
 
 Mais detalhes em [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
-
-## Simulador
-
-Os carros ficam em `src/features/simulador/data/carros.ts` (comprimento, entre-eixos, altura, vão livre e pneu de série
-de cada um). A silhueta é gerada dessas medidas em `lib/carroceria.ts`. Para incluir um carro, adicione uma linha com os
-dados da ficha técnica — os testes conferem a escala automaticamente.
 
 ## Fluxo de trabalho
 

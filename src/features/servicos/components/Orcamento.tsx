@@ -49,8 +49,10 @@ export default function Orcamento(props: Props) {
 
         <div className="os__ficha">
           <div className="os__cab">
-            <Logo />
-            <span>Pedido de orçamento · {marcados.length} {marcados.length === 1 ? "serviço" : "serviços"}</span>
+            <Logo largura={140} />
+            <span>
+              Pedido de orçamento · {marcados.length} {marcados.length === 1 ? "serviço" : "serviços"}
+            </span>
           </div>
           <div className="os__corpo">
             <div className="os__dupla">
@@ -69,7 +71,11 @@ export default function Orcamento(props: Props) {
                 <div className="os__checks">
                   {c.itens.map((i) => (
                     <label key={i.titulo} className="check">
-                      <input type="checkbox" checked={marcados.includes(i.titulo)} onChange={() => alternar(i.titulo)} />
+                      <input
+                        type="checkbox"
+                        checked={marcados.includes(i.titulo)}
+                        onChange={() => alternar(i.titulo)}
+                      />
                       {i.titulo}
                     </label>
                   ))}
@@ -78,7 +84,11 @@ export default function Orcamento(props: Props) {
             ))}
             <label className="os__campo">
               Observações
-              <input value={obs} onChange={(e) => setObs(e.target.value)} placeholder="Altura que você quer, barulho, prazo…" />
+              <input
+                value={obs}
+                onChange={(e) => setObs(e.target.value)}
+                placeholder="Altura que você quer, barulho, prazo…"
+              />
             </label>
           </div>
           <div className="os__rodape">

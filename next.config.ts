@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    // o simulador saiu do site: links antigos (Instagram, Google) caem na página inicial
+    return [{ source: "/simulador", destination: "/", permanent: true }];
+  },
   async headers() {
     return [
       {

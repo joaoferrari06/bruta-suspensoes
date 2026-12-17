@@ -27,7 +27,13 @@ export default function Cabecalho() {
               WhatsApp {site.contato.telefoneExibicao}
             </a>
             {site.contato.instagram.map((u) => (
-              <a key={u} className="faixa-topo__insta" href={`https://instagram.com/${u}`} target="_blank" rel="noopener noreferrer">
+              <a
+                key={u}
+                className="faixa-topo__insta"
+                href={`https://instagram.com/${u}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 @{u}
               </a>
             ))}
@@ -37,7 +43,7 @@ export default function Cabecalho() {
       <header className="header">
         <div className="wrap header__inner">
           <Link href="/" className="marca" onClick={fechar} aria-label={`${site.nome} — início`}>
-            <Logo />
+            <Logo largura={200} prioridade />
           </Link>
           <div className="header__busca">
             <Busca />

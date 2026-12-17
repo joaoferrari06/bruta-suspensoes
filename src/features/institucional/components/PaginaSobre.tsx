@@ -8,7 +8,10 @@ export default function PaginaSobre() {
   const s = site.sobre;
   return (
     <>
-      <TopoPagina titulo="Sobre a Bruta" texto="Fábrica de Sonhos: oficina de suspensão e mecânica em Palhoça, feita por quem vive o rebaixado." />
+      <TopoPagina
+        titulo="Sobre a Bruta"
+        texto="Fábrica de Sonhos: oficina de suspensão e mecânica em Palhoça, feita por quem vive o rebaixado."
+      />
 
       <section className="sec sec--colado">
         <div className="wrap sobre">

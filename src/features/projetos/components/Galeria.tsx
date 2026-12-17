@@ -38,7 +38,9 @@ export default function Galeria() {
       <div className="wrap">
         <header className="sec__head">
           <h2>Por dentro da oficina</h2>
-          <p className="muted">Amortecedor trocado, motor aberto, câmbio na bancada. O dia a dia de quem faz o serviço.</p>
+          <p className="muted">
+            Amortecedor trocado, motor aberto, câmbio na bancada. O dia a dia de quem faz o serviço.
+          </p>
         </header>
 
         <div className="filtros" role="tablist" aria-label="Filtrar fotos da oficina">
@@ -92,7 +94,13 @@ export default function Galeria() {
       </div>
 
       {atual && (
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label={atual.titulo} onClick={() => setAberto(null)}>
+        <div
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={atual.titulo}
+          onClick={() => setAberto(null)}
+        >
           <div className="lightbox__caixa" onClick={(e) => e.stopPropagation()}>
             <div className="lightbox__midia">
               <Midia t={atual} grande />

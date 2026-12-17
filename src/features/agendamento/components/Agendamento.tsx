@@ -8,7 +8,16 @@ import { agoraBrasilia } from "@/lib/horario";
 const SEMANA = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
-type Dia = { chave: string; dia: number; data: number; mes: number; ano: number; abre: number; fecha: number; hoje: boolean };
+type Dia = {
+  chave: string;
+  dia: number;
+  data: number;
+  mes: number;
+  ano: number;
+  abre: number;
+  fecha: number;
+  hoje: boolean;
+};
 
 function proximosDias(quando: Date, qtd = 14): Dia[] {
   const a = agoraBrasilia(quando);
@@ -111,7 +120,13 @@ export default function Agendamento() {
             <span>2. Período</span>
             <div className="seg seg--2 seg--claro" role="radiogroup" aria-label="Período">
               {opcoes.map((o) => (
-                <button key={o.id} role="radio" aria-checked={per?.id === o.id} className={per?.id === o.id ? "on" : ""} onClick={() => setPeriodo(o.id)}>
+                <button
+                  key={o.id}
+                  role="radio"
+                  aria-checked={per?.id === o.id}
+                  className={per?.id === o.id ? "on" : ""}
+                  onClick={() => setPeriodo(o.id)}
+                >
                   {o.nome} · {o.de}h–{o.ate}h
                 </button>
               ))}

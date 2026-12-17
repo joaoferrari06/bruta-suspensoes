@@ -21,14 +21,22 @@ export type Evento = {
   ano?: string; // quando não há data exata
 };
 export type Categoria = { id: string; nome: string; resumo: string; itens: Servico[] };
+export type Produto = {
+  nome: string;
+  categoria: string; // id de uma das `categoriasProdutos`
+  descricao: string;
+  inclui: string[];
+  foto: string; // "" = mostra o desenho da categoria
+  preco: string; // "" = "Preço sob consulta"
+  feitoNaBruta?: boolean;
+};
 
 export const site = {
   nome: "Bruta Suspensões",
   marca: "BRUTA",
   submarca: "Suspensões · Mecânica em geral",
   slogan: "Fábrica de Sonhos",
-  descricao:
-    "Suspensão fixa, a ar e rosca, motor, câmbio, embreagem e solda em Palhoça, na Grande Florianópolis.",
+  descricao: "Suspensão fixa, a ar e rosca, motor, câmbio, embreagem e solda em Palhoça, na Grande Florianópolis.",
   // endereço público do site; na Vercel vem da variável NEXT_PUBLIC_SITE_URL
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://bruta-suspensoes.vercel.app",
 
@@ -128,6 +136,9 @@ export const site = {
   fachada: { src: "/galeria/fachada-oficina.jpg", legenda: "A fachada da Bruta, em Palhoça" },
 
   abertura: {
+    // foto de fundo do topo da página inicial (placa do carro borrada)
+    foto: "/galeria/abertura-bruta.jpg",
+    fotoAlt: "Fachada da Bruta à noite, com a logo iluminada em roxo e uma Mercedes branca na rampa",
     texto:
       "A Bruta rebaixa, regula e mantém: suspensão fixa, a ar e rosca, mais motor, câmbio, embreagem, freio, troca de óleo e solda especial. Seu carro em boas mãos.",
   },
@@ -145,11 +156,26 @@ export const site = {
       nome: "Suspensão",
       resumo: "O coração da Bruta: deixar o carro na altura que você sonhou, com segurança.",
       itens: [
-        { titulo: "Suspensão fixa", descricao: "Rebaixamento com molas e amortecedores dimensionados para a altura escolhida." },
-        { titulo: "Suspensão a ar", descricao: "Kit com bolsas, compressor e comando: sobe para rodar, desce para estacionar." },
-        { titulo: "Suspensão rosca", descricao: "Coilover com regulagem de altura para acertar o carro milímetro a milímetro." },
-        { titulo: "Amortecedores e molas", descricao: "Troca e revisão para o carro voltar a ficar firme e sem barulho." },
-        { titulo: "Revisão de suspensão", descricao: "Buchas, pivôs, bandejas e bieletas checados antes que virem problema." },
+        {
+          titulo: "Suspensão fixa",
+          descricao: "Rebaixamento com molas e amortecedores dimensionados para a altura escolhida.",
+        },
+        {
+          titulo: "Suspensão a ar",
+          descricao: "Kit com bolsas, compressor e comando: sobe para rodar, desce para estacionar.",
+        },
+        {
+          titulo: "Suspensão rosca",
+          descricao: "Coilover com regulagem de altura para acertar o carro milímetro a milímetro.",
+        },
+        {
+          titulo: "Amortecedores e molas",
+          descricao: "Troca e revisão para o carro voltar a ficar firme e sem barulho.",
+        },
+        {
+          titulo: "Revisão de suspensão",
+          descricao: "Buchas, pivôs, bandejas e bieletas checados antes que virem problema.",
+        },
       ],
     },
     {
@@ -176,6 +202,129 @@ export const site = {
       ],
     },
   ] as Categoria[],
+
+  /**
+   * Produtos vendidos na loja, com instalação na oficina.
+   * "preco" vazio aparece como "Preço sob consulta" (ex.: "R$ 1.890" ou "a partir de R$ 990").
+   * "foto" vazia mostra um desenho no lugar; fotos reais vão em /public/produtos/.
+   */
+  categoriasProdutos: [
+    { id: "kits", nome: "Kits de suspensão" },
+    { id: "pecas", nome: "Peças de suspensão" },
+    { id: "mecanica", nome: "Mecânica" },
+    { id: "bruta", nome: "Feito na Bruta" },
+  ],
+
+  produtos: [
+    {
+      nome: "Kit suspensão fixa",
+      categoria: "kits",
+      descricao:
+        "Molas e amortecedores casados para a altura que você escolher. O jeito mais em conta de deixar o carro baixo.",
+      inclui: ["Molas dianteiras e traseiras", "Amortecedores para a altura escolhida", "Batentes e coifas novos"],
+      foto: "",
+      preco: "",
+    },
+    {
+      nome: "Kit suspensão rosca",
+      categoria: "kits",
+      descricao: "Coilover com regulagem de altura: acerta o carro milímetro a milímetro e muda quando quiser.",
+      inclui: ["Corpo roscado com amortecedor", "Molas", "Chaves de regulagem"],
+      foto: "",
+      preco: "",
+    },
+    {
+      nome: "Kit suspensão a ar",
+      categoria: "kits",
+      descricao: "Sobe para rodar e passar na lombada, desce no chão para estacionar. Tudo no comando.",
+      inclui: ["Bolsas de ar", "Compressor e reservatório", "Válvulas, mangueiras e comando"],
+      foto: "/projetos/suspensao-por-baixo.jpg",
+      preco: "",
+    },
+    {
+      nome: "Amortecedores",
+      categoria: "pecas",
+      descricao: "Para rebaixado ou altura original. Carro firme de novo, sem quicar e sem barulho.",
+      inclui: ["Dianteiros e traseiros", "Medida certa para a altura do carro"],
+      foto: "/projetos/amortecedores.jpg",
+      preco: "",
+    },
+    {
+      nome: "Molas",
+      categoria: "pecas",
+      descricao: "Molas esportivas para rebaixar ou molas originais para devolver a altura de fábrica.",
+      inclui: ["Esportivas ou originais", "Par dianteiro e par traseiro"],
+      foto: "",
+      preco: "",
+    },
+    {
+      nome: "Kit batente e coxim",
+      categoria: "pecas",
+      descricao: "Coxim, batente e coifa novos para o amortecedor trabalhar sem pancada.",
+      inclui: ["Coxim", "Batente", "Coifa"],
+      foto: "/galeria/oficina-amortecedores.jpg",
+      preco: "",
+    },
+    {
+      nome: "Buchas, pivôs e bieletas",
+      categoria: "pecas",
+      descricao: "As peças pequenas que fazem o barulho e a folga sumirem.",
+      inclui: ["Buchas de bandeja", "Pivôs", "Bieletas", "Terminais de direção"],
+      foto: "/projetos/suspensao-dianteira.jpg",
+      preco: "",
+    },
+    {
+      nome: "Kit de embreagem",
+      categoria: "mecanica",
+      descricao: "Disco, platô e rolamento trocados juntos, com a regulagem feita na oficina.",
+      inclui: ["Disco", "Platô", "Rolamento"],
+      foto: "/galeria/oficina-embreagem.jpg",
+      preco: "",
+    },
+    {
+      nome: "Pastilhas e discos de freio",
+      categoria: "mecanica",
+      descricao: "Freio novo para acompanhar o carro mais baixo e mais firme.",
+      inclui: ["Pastilhas", "Discos", "Fluido de freio"],
+      foto: "",
+      preco: "",
+    },
+    {
+      nome: "Óleo e filtros",
+      categoria: "mecanica",
+      descricao: "Óleo certo para o motor e filtros trocados na quilometragem certa.",
+      inclui: ["Óleo do motor", "Filtro de óleo", "Filtros de ar e de combustível"],
+      foto: "",
+      preco: "",
+    },
+    {
+      nome: "Chapa de proteção de cárter",
+      categoria: "bruta",
+      descricao: "Feita e fixada na oficina: o cárter fica protegido mesmo com o carro bem baixo.",
+      inclui: ["Chapa sob medida para o carro", "Fixação"],
+      foto: "/projetos/protecao-carter.jpg",
+      preco: "",
+      feitoNaBruta: true,
+    },
+    {
+      nome: "Proteção de assoalho",
+      categoria: "bruta",
+      descricao: "Chapas por baixo do carro para o assoalho não sofrer em lombada e valeta.",
+      inclui: ["Chapas sob medida", "Fixação"],
+      foto: "/projetos/protecao-assoalho.jpg",
+      preco: "",
+      feitoNaBruta: true,
+    },
+    {
+      nome: "Suportes e peças sob medida",
+      categoria: "bruta",
+      descricao: "Suporte, reforço ou peça que não existe para comprar: a Bruta faz e solda.",
+      inclui: ["Projeto para o seu carro", "Solda em aço, inox ou alumínio"],
+      foto: "/projetos/suporte-soldado.jpg",
+      preco: "",
+      feitoNaBruta: true,
+    },
+  ] as Produto[],
 
   /**
    * "Conheça um pouco do nosso trabalho"
@@ -244,15 +393,27 @@ export const site = {
     {
       nome: "Sandero prata no chão",
       tag: "Rebaixado",
-      descricao: "Da suspensão desmontada à entrega: Sandero prata baixo, com rodas de aro maior e para-lama em cima do pneu.",
-      fotos: ["/projetos/sandero-traseira.jpg", "/projetos/sandero-na-oficina.jpg", "/projetos/sandero-roda.jpg", "/projetos/sandero-lateral.jpg"],
+      descricao:
+        "Da suspensão desmontada à entrega: Sandero prata baixo, com rodas de aro maior e para-lama em cima do pneu.",
+      fotos: [
+        "/projetos/sandero-traseira.jpg",
+        "/projetos/sandero-na-oficina.jpg",
+        "/projetos/sandero-roda.jpg",
+        "/projetos/sandero-lateral.jpg",
+      ],
       credito: "",
     },
     {
       nome: "Logan preto",
       tag: "Rebaixado",
-      descricao: "Logan preto com suspensão trocada na Bruta, motor revisado no mesmo serviço e rodas Renault de aro maior.",
-      fotos: ["/projetos/logan-frente.jpg", "/projetos/logan-na-oficina.jpg", "/projetos/logan-motor.jpg", "/projetos/logan-roda.jpg"],
+      descricao:
+        "Logan preto com suspensão trocada na Bruta, motor revisado no mesmo serviço e rodas Renault de aro maior.",
+      fotos: [
+        "/projetos/logan-frente.jpg",
+        "/projetos/logan-na-oficina.jpg",
+        "/projetos/logan-motor.jpg",
+        "/projetos/logan-roda.jpg",
+      ],
       credito: "",
     },
     {
@@ -286,7 +447,8 @@ export const site = {
     {
       nome: "Proteção por baixo",
       tag: "Solda",
-      descricao: "Chapas de proteção feitas e fixadas na oficina: cárter e assoalho protegidos mesmo com o carro bem baixo.",
+      descricao:
+        "Chapas de proteção feitas e fixadas na oficina: cárter e assoalho protegidos mesmo com o carro bem baixo.",
       fotos: ["/projetos/protecao-carter.jpg", "/projetos/protecao-assoalho.jpg", "/projetos/suporte-soldado.jpg"],
       credito: "",
     },
@@ -330,7 +492,6 @@ export const site = {
     },
   ] as Evento[],
 };
-
 
 export const whatsappLink = (mensagem = "Olá, Bruta! Quero um orçamento.") =>
   site.contato.whatsapp
