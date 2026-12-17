@@ -70,15 +70,16 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${archivo.variable} ${bigShoulders.variable} ${logoA.variable} ${logoB.variable}`}>
+    <html
+      lang="pt-BR"
+      data-scroll-behavior="smooth"
+      className={`${archivo.variable} ${bigShoulders.variable} ${logoA.variable} ${logoB.variable}`}
+    >
       <body>
         {children}
         <Analytics />
         <SpeedInsights />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <noscript>Endereço: {enderecoCompleto()}</noscript>
       </body>
     </html>

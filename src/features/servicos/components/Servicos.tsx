@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { site } from "@/config/site";
+import { useParametroUrl } from "@/hooks/useNavegador";
 
 const sem = (t: string) =>
   t
@@ -12,16 +13,13 @@ const sem = (t: string) =>
 type Props = { marcados: string[]; alternar: (t: string) => void };
 
 export default function Servicos({ marcados, alternar }: Props) {
-  const [q, setQ] = useState("");
+  // abre já filtrado quando vem da busca do topo (?busca=Embreagem); `null` = ainda não digitou nada
+  const busca = useParametroUrl("busca");
+  const [digitado, setQ] = useState<string | null>(null);
+  const q = digitado ?? busca ?? "";
   const [cat, setCat] = useState("todas");
   const [abertos, setAbertos] = useState<string[]>([]);
   const alternarGrupo = (id: string) => setAbertos((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]));
-
-  // abre já filtrado quando vem da busca do topo (?busca=Embreagem)
-  useEffect(() => {
-    const b = new URLSearchParams(window.location.search).get("busca");
-    if (b) setQ(b);
-  }, []);
 
   const termos = sem(q).split(/\s+/).filter(Boolean);
   const grupos = site.categorias

@@ -1,0 +1,10 @@
+# Mantém as quebras de linha no padrão LF (igual ao .editorconfig), mesmo no Windows
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff binary
+*.woff2 binary

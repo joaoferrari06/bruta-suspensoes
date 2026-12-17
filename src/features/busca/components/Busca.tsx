@@ -33,7 +33,7 @@ export default function Busca({ onEscolher }: { onEscolher?: () => void }) {
   const [aberta, setAberta] = useState(false);
   const [ativo, setAtivo] = useState(0);
   const caixa = useRef<HTMLDivElement>(null);
-  const todos = useMemo(indice, []);
+  const todos = useMemo(() => indice(), []);
 
   const termos = sem(q).split(/\s+/).filter(Boolean);
   const res = termos.length

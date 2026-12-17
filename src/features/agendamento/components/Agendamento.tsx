@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { site, whatsappLink } from "@/config/site";
+import { useAgora } from "@/hooks/useNavegador";
 import { agoraBrasilia } from "@/lib/horario";
 
 const SEMANA = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
@@ -9,8 +10,8 @@ const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "o
 
 type Dia = { chave: string; dia: number; data: number; mes: number; ano: number; abre: number; fecha: number; hoje: boolean };
 
-function proximosDias(qtd = 14): Dia[] {
-  const a = agoraBrasilia();
+function proximosDias(quando: Date, qtd = 14): Dia[] {
+  const a = agoraBrasilia(quando);
   const base = Date.UTC(a.ano, a.mes - 1, a.data);
   const lista: Dia[] = [];
   for (let i = 0; lista.length < qtd && i < 30; i++) {
@@ -33,33 +34,26 @@ function proximosDias(qtd = 14): Dia[] {
   return lista;
 }
 
-function periodos(d: Dia) {
-  const a = agoraBrasilia();
+function periodos(d: Dia, quando: Date) {
+  const a = agoraBrasilia(quando);
   const lista = [{ id: "manha", nome: "Manhã", de: d.abre, ate: Math.min(12, d.fecha) }];
   if (d.fecha > 13) lista.push({ id: "tarde", nome: "Tarde", de: 13, ate: d.fecha });
   return lista.filter((p) => !d.hoje || a.hora < p.ate - 1);
 }
 
 export default function Agendamento() {
-  const [dias, setDias] = useState<Dia[]>([]);
+  const agora = useAgora(60_000);
   const [chave, setChave] = useState("");
   const [periodo, setPeriodo] = useState("");
   const [servico, setServico] = useState("Avaliação da suspensão");
   const [carro, setCarro] = useState("");
   const [nome, setNome] = useState("");
 
-  useEffect(() => {
-    const l = proximosDias();
-    setDias(l);
-    setChave(l[0]?.chave ?? "");
-  }, []);
-
-  const dia = dias.find((d) => d.chave === chave);
-  const opcoes = useMemo(() => (dia ? periodos(dia) : []), [dia]);
-  useEffect(() => {
-    if (opcoes.length && !opcoes.some((o) => o.id === periodo)) setPeriodo(opcoes[0].id);
-  }, [opcoes, periodo]);
-  const per = opcoes.find((o) => o.id === periodo);
+  // Sem escolha (ou se a escolha deixou de valer), fica o primeiro dia e o primeiro período livres.
+  const dias = useMemo(() => (agora === null ? [] : proximosDias(new Date(agora))), [agora]);
+  const dia = dias.find((d) => d.chave === chave) ?? dias[0];
+  const opcoes = useMemo(() => (dia && agora !== null ? periodos(dia, new Date(agora)) : []), [dia, agora]);
+  const per = opcoes.find((o) => o.id === periodo) ?? opcoes[0];
 
   const servicos = ["Avaliação da suspensão", ...site.categorias.flatMap((c) => c.itens.map((i) => i.titulo))];
   const pronto = Boolean(dia && per && nome.trim() && carro.trim());
@@ -101,8 +95,8 @@ export default function Agendamento() {
                 <button
                   key={d.chave}
                   role="radio"
-                  aria-checked={chave === d.chave}
-                  className={chave === d.chave ? "on" : ""}
+                  aria-checked={dia?.chave === d.chave}
+                  className={dia?.chave === d.chave ? "on" : ""}
                   onClick={() => setChave(d.chave)}
                 >
                   <small>{d.hoje ? "Hoje" : SEMANA[d.dia]}</small>
@@ -117,7 +111,7 @@ export default function Agendamento() {
             <span>2. Período</span>
             <div className="seg seg--2 seg--claro" role="radiogroup" aria-label="Período">
               {opcoes.map((o) => (
-                <button key={o.id} role="radio" aria-checked={periodo === o.id} className={periodo === o.id ? "on" : ""} onClick={() => setPeriodo(o.id)}>
+                <button key={o.id} role="radio" aria-checked={per?.id === o.id} className={per?.id === o.id ? "on" : ""} onClick={() => setPeriodo(o.id)}>
                   {o.nome} · {o.de}h–{o.ate}h
                 </button>
               ))}

@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { site, whatsappLink, type Evento } from "@/config/site";
+import { useAgora } from "@/hooks/useNavegador";
 
 const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
@@ -15,12 +15,7 @@ function dataBloco(e: Evento) {
 }
 
 function Contagem({ data }: { data: string }) {
-  const [agora, setAgora] = useState<number | null>(null);
-  useEffect(() => {
-    setAgora(Date.now());
-    const t = setInterval(() => setAgora(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, []);
+  const agora = useAgora(1000);
   if (agora === null) return null;
   const s = Math.max(0, Math.floor((new Date(`${data}:00-03:00`).getTime() - agora) / 1000));
   const partes = [
@@ -41,8 +36,7 @@ function Contagem({ data }: { data: string }) {
 }
 
 export default function Eventos({ semCabecalho = false }: { semCabecalho?: boolean }) {
-  const [agora, setAgora] = useState<number | null>(null);
-  useEffect(() => setAgora(Date.now()), []);
+  const agora = useAgora(60_000);
   const futuro = (e: Evento) =>
     e.data ? agora !== null && new Date(`${e.data}:00-03:00`).getTime() > agora : !e.passado;
 

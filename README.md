@@ -1,7 +1,7 @@
 # Bruta Suspensões — site
 
 Site da **Bruta Suspensões** (Palhoça/SC): suspensão fixa, a ar e rosca, mecânica em geral e solda especial.
-Next.js 15 (App Router) + React 19 + TypeScript estrito.
+Next.js 16 (App Router, Turbopack) + React 19 + TypeScript estrito.
 
 ## Começando
 
@@ -40,6 +40,7 @@ src/
     layout/                 cabeçalho, rodapé, topo de página, botão do WhatsApp
     ui/                     peças visuais reutilizáveis (logo, texto, aberto agora)
   config/                   dados da empresa (site.ts) e páginas (rotas.ts)
+  hooks/                    hooks de React compartilhados (hora atual, parâmetros da URL)
   lib/                      utilitários puros (horário, SEO, monitoramento)
 e2e/                        testes Playwright
 docs/                       arquitetura e decisões técnicas

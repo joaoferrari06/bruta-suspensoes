@@ -1,16 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useAgora } from "@/hooks/useNavegador";
 import { situacao } from "@/lib/horario";
 
 export default function AbertoAgora({ className = "" }: { className?: string }) {
-  const [s, setS] = useState<ReturnType<typeof situacao> | null>(null);
-  useEffect(() => {
-    setS(situacao());
-    const t = setInterval(() => setS(situacao()), 60_000);
-    return () => clearInterval(t);
-  }, []);
-  if (!s) return null;
+  const agora = useAgora(60_000);
+  if (agora === null) return null;
+  const s = situacao(new Date(agora));
   return (
     <span className={`aberto ${s.aberto ? "aberto--sim" : ""} ${className}`}>
       <i aria-hidden="true" />
